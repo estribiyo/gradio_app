@@ -1,0 +1,16 @@
+# REGLA 1: Elimina la cabecera con nombre del alumno
+^Nombre:.*\n|||
+
+# REGLA 2: Convierte "N / TOTAL\n" en "N. " uniendo número a su pregunta
+(\d+) / \d+\n|||\1. 
+
+# REGLA 3: Une líneas partidas de pregunta larga.
+# Solo une si la línea NO termina en puntuación (.…?!) Y la siguiente
+# empieza en minúscula (continuación gramatical, no nueva respuesta/pregunta)
+([^.…?!\n])\n(?![A-ZÁÉÍÓÚÜÑ\d¿¡])|||\1 
+
+# REGLA 4: Inserta doble salto de línea antes de cada nueva pregunta
+\n(\d+\. )|||\n\n\1
+
+# REGLA 5: Elimina espacios múltiples
+  |||

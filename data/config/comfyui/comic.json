@@ -1,0 +1,259 @@
+{
+  "3": {
+    "inputs": {
+      "ckpt_name": "juggernautXL_ragnarokBy.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Cargar Punto de Control"
+    }
+  },
+  "4": {
+    "inputs": {
+      "text": "portrait of a person, comic book illustration, bold ink outlines, expressive brushwork, visible brush strokes, inking style, high contrast black and white, cross-hatching, dynamic line art, textured paper, soft pastel colors, muted tones, watercolor palette, detailed face, accurate facial features",
+      "clip": [
+        "3",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Codificar Texto CLIP (Prompt)"
+    }
+  },
+  "5": {
+    "inputs": {
+      "seed": 561453002127403,
+      "steps": 30,
+      "cfg": 7.4,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.75,
+      "model": [
+        "15",
+        0
+      ],
+      "positive": [
+        "26",
+        0
+      ],
+      "negative": [
+        "26",
+        1
+      ],
+      "latent_image": [
+        "16",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "6": {
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "3",
+        2
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "Decodificación VAE"
+    }
+  },
+  "7": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Guardar Imagen"
+    }
+  },
+  "8": {
+    "inputs": {
+      "text": "pencil, graphite pencil, realistic photo, photograph, blurry, low quality, distorted,smooth, airbrushed, digital art, 3d render",
+      "clip": [
+        "3",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Codificar Texto CLIP (Negativo)"
+    }
+  },
+  "11": {
+    "inputs": {
+      "image": "2-unlimited.jpg"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Cargar Imagen"
+    }
+  },
+  "14": {
+    "inputs": {
+      "preset": "PLUS FACE (portraits)",
+      "model": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "IPAdapterUnifiedLoader",
+    "_meta": {
+      "title": "IPAdapter Unified Loader"
+    }
+  },
+  "15": {
+    "inputs": {
+      "weight": 0.75,
+      "start_at": 0,
+      "end_at": 0.7,
+      "weight_type": "style transfer",
+      "model": [
+        "14",
+        0
+      ],
+      "ipadapter": [
+        "14",
+        1
+      ],
+      "image": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "IPAdapter",
+    "_meta": {
+      "title": "IPAdapter"
+    }
+  },
+  "16": {
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        2
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Codificar"
+    }
+  },
+  "19": {
+    "inputs": {
+      "strength": 0.5,
+      "start_percent": 0,
+      "end_percent": 1,
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "8",
+        0
+      ],
+      "control_net": [
+        "20",
+        0
+      ],
+      "image": [
+        "25",
+        0
+      ]
+    },
+    "class_type": "ControlNetApplyAdvanced",
+    "_meta": {
+      "title": "Aplicar ControlNet Canny"
+    }
+  },
+  "20": {
+    "inputs": {
+      "control_net_name": "canny-sdxl-fp16.safetensors"
+    },
+    "class_type": "ControlNetLoader",
+    "_meta": {
+      "title": "Cargar ControlNet Canny"
+    }
+  },
+  "24": {
+    "inputs": {
+      "ckpt_name": "depth_anything_v2_vitl.pth",
+      "resolution": 512,
+      "image": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "DepthAnythingV2Preprocessor",
+    "_meta": {
+      "title": "Depth Anything V2"
+    }
+  },
+  "25": {
+    "inputs": {
+      "low_threshold": 150,
+      "high_threshold": 250,
+      "resolution": 512,
+      "image": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "CannyEdgePreprocessor",
+    "_meta": {
+      "title": "Canny Edge Preprocessor"
+    }
+  },
+  "26": {
+    "inputs": {
+      "strength": 0.5,
+      "start_percent": 0,
+      "end_percent": 1,
+      "positive": [
+        "19",
+        0
+      ],
+      "negative": [
+        "19",
+        1
+      ],
+      "control_net": [
+        "27",
+        0
+      ],
+      "image": [
+        "24",
+        0
+      ]
+    },
+    "class_type": "ControlNetApplyAdvanced",
+    "_meta": {
+      "title": "Aplicar ControlNet Depth"
+    }
+  },
+  "27": {
+    "inputs": {
+      "control_net_name": "depth-sdxl-fp16.safetensors"
+    },
+    "class_type": "ControlNetLoader",
+    "_meta": {
+      "title": "Cargar ControlNet Depth"
+    }
+  }
+}

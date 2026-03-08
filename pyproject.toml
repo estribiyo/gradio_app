@@ -1,0 +1,23 @@
+[project]
+name = "gradio-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dotenv>=0.9.9",
+    "gradio>=6.5.1",
+    "langchain-community>=0.4.1",
+    "langchain-unstructured>=1.0.1",
+    "llvmlite>=0.40.0",
+    "markdown>=3.10.1",
+    "markitdown>=0.1.4",
+    "mutagen>=1.47.0",
+    "num2words>=0.5.14",
+    "numba>=0.57.0",
+    "pdf2image>=1.17.0",
+    "pymupdf>=1.26.7",
+    "pytesseract>=0.3.13",
+    "qdrant-client>=1.16.2",
+    "unstructured[pdf]>=0.18.31",
+]

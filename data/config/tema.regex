@@ -1,0 +1,14 @@
+# Normalizar líneas en blanco excesivas a un solo salto de línea
+\n\s*\n|||\n\n
+# Reeplazamos múltiples espacios por uno solo
+ +||| 
+# Reemplazar símbolos de viñeta no estándar () con asteriscos
+[]|||-
+# Limpia los line feed.
+\f|||
+# Une palabras divididas por guión al final de línea
+(\w+)- *\n(\w+)|||\1\2
+# Unir párrafos con salto de línea sin guion
+(\S)[\r\n](\S)|||\1 \2
+# Elimina los números de páginas sueltos
+\n\n[0-9]+\n\n|||\n\n
